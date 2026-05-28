@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatório iPhone — Ciclo de Vida & Guia Completo | SmartPhone Brasil</title>
+  <meta name="description" content="Guia completo sobre iPhone 15, 16 e 17: bateria, câmera, problemas comuns, autenticidade e como maximizar a vida útil do seu aparelho." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080c10;
+      --surface: #0f1419;
+      --surface2: #161d26;
+      --border: rgba(255,255,255,0.07);
+      --accent: #e8f0fe;
+      --gold: #c9a84c;
+      --gold-dim: rgba(201,168,76,0.15);
+      --text: #d4dce8;
+      --muted: #6b7a8d;
+      --white: #f0f4fa;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,12,16,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 420px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 1.5rem 3rem;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 20%, rgba(201,168,76,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 10% 100%, rgba(100,140,255,0.08) 0%, transparent 60%),
+        linear-gradient(180deg, #0a0f16 0%, #080c10 100%);
+    }
+    .hero-line {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.6;
+    }
+    .hero-content { position: relative; max-width: 680px; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero p {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 520px;
+      font-weight: 300;
+    }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ── VIDEO SECTION ── */
+    .video-section {
+      padding: 4rem 0;
+      position: relative;
+    }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.025em;
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.1);
+    }
+    .video-wrapper video {
+      width: 100%;
+      display: block;
+      max-height: 480px;
+      object-fit: cover;
+    }
+    .video-caption {
+      padding: 1rem 1.2rem;
+      background: var(--surface2);
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .video-caption span { color: var(--gold); font-weight: 500; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0;
+    }
+
+    /* ── REPORT SECTION ── */
+    .report-section { padding: 4rem 0; }
+
+    .report-intro {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.5rem 1.8rem;
+      margin-bottom: 3rem;
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.8;
+    }
+    .report-intro strong { color: var(--white); font-weight: 500; }
+
+    /* CARDS DE TÓPICO */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    @media (min-width: 600px) {
+      .topics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .25s, transform .25s;
+    }
+    .topic-card:hover {
+      border-color: rgba(201,168,76,0.3);
+      transform: translateY(-2px);
+    }
+    .topic-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity .25s;
+    }
+    .topic-card:hover::before { opacity: 1; }
+
+    .topic-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .topic-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+    .topic-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .topic-card ul {
+      margin-top: 0.6rem;
+      padding-left: 1rem;
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+    .topic-card ul li::marker { color: var(--gold); }
+
+    /* TABELA COMPARATIVA */
+    .table-section { margin-bottom: 3rem; }
+    .table-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1rem;
+      letter-spacing: -0.015em;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    thead tr {
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+    thead th {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background .15s;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--surface2); }
+    tbody td {
+      padding: 0.85rem 1rem;
+      color: var(--text);
+      vertical-align: middle;
+    }
+    tbody td:first-child { font-weight: 500; color: var(--white); }
+    .badge-yes { color: #5ddd8a; font-size: 0.85rem; }
+    .badge-no  { color: var(--muted); font-size: 0.85rem; }
+    .badge-partial { color: var(--gold); font-size: 0.85rem; }
+
+    /* ALERTA / DICA */
+    .alert-box {
+      display: flex;
+      gap: 1rem;
+      background: rgba(201,168,76,0.06);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.2rem;
+      align-items: flex-start;
+    }
+    .alert-box .alert-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+    .alert-box .alert-text { font-size: 0.87rem; color: var(--text); line-height: 1.7; }
+    .alert-box .alert-text strong { color: var(--white); }
+
+    /* CTA */
+    .cta-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      margin: 3rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.08), transparent);
+    }
+    .cta-banner h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+    .cta-banner p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      transition: all .2s;
+      position: relative;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #080c10;
+    }
+    .btn-gold:hover { background: #d4b05a; transform: translateY(-1px); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--white); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-content { animation: fadeUp .7s ease both; }
+    .video-wrapper { animation: fadeUp .7s .15s ease both; }
+
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="./index.html" class="nav-logo">SmartPhone Brasil</a>
+  <div class="nav-links">
+    <a href="./index.html">Início</a>
+    <a href="#video">Vídeo</a>
+    <a href="#relatorio">Relatório</a>
+    <a href="./sobre.html">Sobre</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="hero-badge">📋 Guia Completo 2026</div>
+    <h1>Ciclo de Vida do <em>iPhone</em></h1>
+    <p>Do unboxing ao descarte — tudo que você precisa saber sobre iPhone 15, 16 e 17: bateria, câmera, problemas e como tirar o máximo do seu aparelho.</p>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="video-section" id="video">
+  <div class="container">
+    <div class="section-label">▶ Vídeo informativo</div>
+    <h2 class="section-title">Assista antes de comprar</h2>
+    <p class="section-sub">Um guia visual sobre a evolução e o funcionamento dos iPhones mais recentes.</p>
+    <div class="video-wrapper">
+      <video controls preload="metadata" poster="">
+        <source src="./Ciclo_de_Vida_do_iPhone.mp4" type="video/mp4" />
+        Seu navegador não suporta a reprodução de vídeo.
+      </video>
+      <div class="video-caption">
+        <span>📱 SmartPhone Brasil</span> — Ciclo de Vida do iPhone · Guia 2026
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RELATÓRIO -->
+<section class="report-section" id="relatorio">
+  <div class="container">
+
+    <div class="section-label">📄 Relatório técnico</div>
+    <h2 class="section-title">Guia Completo do iPhone</h2>
+    <p class="section-sub">iPhone 15, 16 e o que vem por aí no 17 — tudo que importa numa leitura rápida.</p>
+
+    <div class="report-intro">
+      Este relatório reúne o essencial sobre <strong>evolução, funcionamento e manutenção</strong> das gerações recentes do iPhone. Abrange do modelo 15 ao futuro 17 — com foco em problemas reais que usuários enfrentam, orientações oficiais da Apple e comparativos técnicos para ajudar na <strong>escolha certa</strong>.
+    </div>
+
+    <!-- CARDS DE TÓPICOS -->
+    <div class="topics-grid">
+
+      <div class="topic-card">
+        <span class="topic-icon">🔥</span>
+        <h3>Superaquecimento — causas e soluções</h3>
+        <p>O iPhone 15 teve relatos de aquecimento excessivo nos primeiros dias. A Apple corrigiu via iOS update. As causas mais comuns:</p>
+        <ul>
+          <li>Uso intenso de câmera 4K por longos períodos</li>
+          <li>Carregamento sem fio durante jogos pesados</li>
+          <li>Apps desatualizados mal otimizados</li>
+          <li>Capa muito fechada bloqueando dissipação</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <span class="topic-icon">🔋</span>
+        <h3>Saúde da bateria — como preservar</h3>
+        <p>A Apple recomenda manter a bateria entre 20% e 80%. No iPhone 15 em diante, o carregamento otimizado é padrão.</p>
+        <ul>
+          <li>Evite carregar a 100% toda noite sem usar o modo otimizado</li>
+          <li>Use carregadores certificados MFi ou originais</li>
+          <li>Verifique em: <em>Ajustes → Bateria → Saúde</em></li>
+          <li>Abaixo de 80%: considere a troca oficial Apple</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <span class="topic-icon">📸</span>
+        <h3>Câmeras — evolução real entre modelos</h3>
+        <p>A diferença entre gerações vai além do megapixel. O processamento por IA faz o trabalho pesado.</p>
+        <ul>
+          <li>iPhone 15: câmera principal 48MP, sensor maior</li>
+          <li>iPhone 16: Botão de Câmera dedicado, 4K 120fps</li>
+          <li>iPhone 16 Pro: lente tetraprismática, zoom óptico 5x</li>
+          <li>iPhone 17 (previsto): câmera frontal redesenhada</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <span class="topic-icon">🧠</span>
+        <h3>Processamento e Inteligência Artificial</h3>
+        <p>A linha A-series domina benchmarks, mas o salto real é na integração com IA:</p>
+        <ul>
+          <li>Chip A17 Pro: 3nm, NPU 60% mais rápido que A16</li>
+          <li>Apple Intelligence: funciona on-device, sem nuvem</li>
+          <li>iPhone 16 em diante: suporte completo ao Apple Intelligence</li>
+          <li>iPhone 15 Pro: suporte parcial via iOS 18</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <span class="topic-icon">🔍</span>
+        <h3>Como verificar autenticidade</h3>
+        <p>Antes de comprar um usado ou importado, faça essa checagem em 3 minutos:</p>
+        <ul>
+          <li>Acesse: checkcoverage.apple.com com o número de série</li>
+          <li>Ajustes → Geral → Informações → confira número de série</li>
+          <li>IMEI deve bater com o que está na caixa e na bandeja do chip</li>
+          <li>Fuja de vendedor que não deixa verificar antes de pagar</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <span class="topic-icon">🛡️</span>
+        <h3>Segurança no uso diário</h3>
+        <p>Pequenos hábitos que fazem diferença real na vida útil do aparelho:</p>
+        <ul>
+          <li>Ative o Modo Bloqueio em viagens internacionais</li>
+          <li>Use sempre autenticação de dois fatores no Apple ID</li>
+          <li>Evite redes Wi-Fi públicas sem VPN</li>
+          <li>Mantenha o iOS sempre na versão mais recente</li>
+        </ul>
+      </div>
+
+    </div><!-- /topics-grid -->
+
+    <!-- ALERTAS PRÁTICOS -->
+    <div class="alert-box">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-text"><strong>Peças não originais afetam a garantia.</strong> A Apple bloqueia funcionalidades como Face ID e indicadores de saúde da câmera quando detecta peças de terceiros não certificadas. Isso vale especialmente para tela, bateria e câmera.</div>
+    </div>
+
+    <div class="alert-box">
+      <div class="alert-icon">💡</div>
+      <div class="alert-text"><strong>iPhone 14 ainda vale a pena em 2026?</strong> Sim — para quem usa o celular no básico. Suporta iOS 18, tem 5G e câmera capaz. A diferença real só aparece para quem usa câmera profissional ou quer Apple Intelligence.</div>
+    </div>
+
+    <!-- TABELA COMPARATIVA -->
+    <div class="table-section">
+      <div class="table-title">Comparativo técnico — iPhone 14 ao 17</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th>Chip</th>
+              <th>Câmera principal</th>
+              <th>Apple Intelligence</th>
+              <th>USB-C</th>
+              <th>Bateria (aprox.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>iPhone 17 Pro <em style="font-size:0.7rem;color:var(--gold)">(previsto)</em></td>
+              <td>A19 Pro</td>
+              <td>48MP + periscópio</td>
+              <td><span class="badge-yes">✓ Completo</span></td>
+              <td><span class="badge-yes">✓</span></td>
+              <td>~28h</td>
+            </tr>
+            <tr>
+              <td>iPhone 16 Pro</td>
+              <td>A18 Pro</td>
+              <td>48MP + zoom 5x</td>
+              <td><span class="badge-yes">✓ Completo</span></td>
+              <td><span class="badge-yes">✓</span></td>
+              <td>~27h</td>
+            </tr>
+            <tr>
+              <td>iPhone 16</td>
+              <td>A18</td>
+              <td>48MP</td>
+              <td><span class="badge-yes">✓ Completo</span></td>
+              <td><span class="badge-yes">✓</span></td>
+              <td>~22h</td>
+            </tr>
+            <tr>
+              <td>iPhone 15 Pro</td>
+              <td>A17 Pro</td>
+              <td>48MP + zoom 3x</td>
+              <td><span class="badge-partial">▸ Parcial</span></td>
+              <td><span class="badge-yes">✓</span></td>
+              <td>~23h</td>
+            </tr>
+            <tr>
+              <td>iPhone 15</td>
+              <td>A16</td>
+              <td>48MP</td>
+              <td><span class="badge-no">✗</span></td>
+              <td><span class="badge-yes">✓</span></td>
+              <td>~20h</td>
+            </tr>
+            <tr>
+              <td>iPhone 14</td>
+              <td>A15</td>
+              <td>12MP</td>
+              <td><span class="badge-no">✗</span></td>
+              <td><span class="badge-no">✗ Lightning</span></td>
+              <td>~20h</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div><!-- /table-section -->
+
+    <!-- CTA -->
+    <div class="cta-banner">
+      <h2>Pronto para escolher o seu iPhone?</h2>
+      <p>Veja os melhores preços da Amazon com curadoria do SmartPhone Brasil.</p>
+      <a href="./index.html#iphones" class="btn btn-gold">📱 Ver iPhones em oferta</a>
+    </div>
+
+  </div><!-- /container -->
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 SmartPhone Brasil. Todos os direitos reservados.</p>
+  <p style="margin-top:0.4rem">
+    <a href="./index.html">Início</a> &nbsp;·&nbsp;
+    <a href="./sobre.html">Sobre</a> &nbsp;·&nbsp;
+    <a href="./privacy.html">Privacidade</a>
+  </p>
+  <p style="margin-top:0.6rem;font-size:0.7rem">
+    ⚠️ Site participante do Programa de Afiliados da Amazon. Comissão sem custo adicional para você.
+  </p>
+</footer>
+
+</body>
+</html>
